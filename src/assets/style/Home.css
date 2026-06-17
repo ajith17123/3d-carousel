@@ -1,0 +1,71 @@
+/* Core Layout Wrapper */
+.carousel-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #111; 
+  overflow: hidden;
+}
+
+/* 3D Perspective Context */
+.container {
+  width: 200px;
+  height: 250px;
+  perspective: 1000px; 
+}
+
+.carousel-step {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+/* The rotating wheel */
+.carrossel {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  transform-style: preserve-3d;
+  animation: rotateCarousel 20s linear infinite;
+}
+
+/* Individual Panels */
+.carrossel-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  overflow: hidden; /* Ensures image corners don't pop out */
+  
+  /* Math Update: 360deg / 5 items = 72deg step.
+     Pushed 250px outward to create the 3D radius.
+  */
+  transform: rotateY(calc(var(--i) * (360deg / 7))) translateZ(320px);
+  backface-visibility: visible; 
+}
+
+/* Makes sure your images cleanly cover the item cards */
+.carrossel-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; 
+}
+
+/* Infinite Rotation Animation */
+@keyframes rotateCarousel {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+/* Pause rotation on hover */
+.carrossel:hover {
+  animation-play-state: paused;
+}
